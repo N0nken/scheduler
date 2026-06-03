@@ -22,9 +22,9 @@ class M_Shift:
 
 
 class Teacher:
-    def __init__(self, name: str, preference: int, employment_rate: float, working_days: list[bool], preference_importance: int = 1, day_length_importance: int = 1):
+    def __init__(self, name: str, preferences: list[int], employment_rate: float, working_days: list[bool], preference_importance: int = 1, day_length_importance: int = 1):
         self.name = name
-        self.preference = preference
+        self.preferences = preferences
         self.employment_rate = employment_rate
         self.working_days = working_days
         self.preference_importance = preference_importance
@@ -34,7 +34,7 @@ class Teacher:
 class M_Teacher:
     def __init__(self, src: Teacher):
         self.name = src.name
-        self.preference = src.preference
+        self.preferences = src.preferences
         self.employment_rate = src.employment_rate
         self.working_days = src.working_days
         self.preference_importance = src.preference_importance
@@ -58,7 +58,6 @@ MAX_SHIFT_DURATION = 10
 
 def solve(teachers: list[Teacher], teacher_densities: list[list[int]]):
     model = cp_model.CpModel()
-
 
     m_teachers = []
     
@@ -105,14 +104,14 @@ def solve(teachers: list[Teacher], teacher_densities: list[list[int]]):
                 )
 
             preference_offset_var = model.new_int_var(0, int(OPEN_HOURS.duration), prefix + f"day_{d}_preference_offset")
-            model.add_abs_equality(preference_offset_var, m_teacher.preference - start_var)
+            model.add_abs_equality(preference_offset_var, m_teacher.preferences[d] - start_var)
 
             squared_duration_var = model.new_int_var(0, int(OPEN_HOURS.duration ** 2), prefix + f"day_{d}_squared_duration")
             model.add_multiplication_equality(squared_duration_var, shift_duration_var, shift_duration_var)
 
             m_teacher.shifts.append(M_Shift(shift, shift_duration_var, start_var, preference_offset_var, squared_duration_var))
 
-        teacher_total_work_time_var = model.new_int_var(0, int(40 * m_teacher.employment_rate), prefix + "total_work_time")
+        teacher_total_work_time_var = model.new_int_var(int(40 * m_teacher.employment_rate), int(40 * m_teacher.employment_rate), prefix + "total_work_time")
         model.add(teacher_total_work_time_var == sum(shift.duration for shift in m_teacher.shifts))
         m_teacher.total_work_time = teacher_total_work_time_var
 
@@ -129,7 +128,7 @@ def solve(teachers: list[Teacher], teacher_densities: list[list[int]]):
 
     # base rule
     for day, densities in enumerate(teacher_densities):
-        prefix = f"day_{day}"
+        prefix = f"day_{day}_"
 
         for hour, density in enumerate(densities):
             nr_active_teachers_var = model.new_int_var(0, 100, prefix + "number_of_active_teachers")
@@ -160,11 +159,11 @@ def solve(teachers: list[Teacher], teacher_densities: list[list[int]]):
         print(status)
 
 teachers = [
-    Teacher("Teacher_0", 0, 1.0, [True, True, True, True, True]),
-    Teacher("Teacher_1", 1, 1.0, [True, True, True, True, True]),
-    Teacher("Teacher_2", 2, 1.0, [True, True, True, True, True]),
-    Teacher("Teacher_3", 3, 1.0, [True, True, True, True, True]),
-    Teacher("Teacher_4", 4, 1.0, [True, True, True, True, True])
+    Teacher("Teacher_0", [0, 0, 0, 0, 0], 1.0, [True, True, True, True, True]),
+    Teacher("Teacher_1", [1, 1, 1, 1, 1], 1.0, [True, True, True, True, True]),
+    Teacher("Teacher_2", [2, 2, 2, 2, 2], 0.75, [True, True, True, True, True]),
+    Teacher("Teacher_3", [3, 3, 3, 3, 3], 0.5, [True, True, True, True, True]),
+    Teacher("Teacher_4", [4, 4, 4, 4, 4], 1.0, [True, True, True, True, True])
 ]
 
 teacher_densities = [

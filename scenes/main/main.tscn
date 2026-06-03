@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://cx7cjoiycg7sv"]
+
+[ext_resource type="Script" uid="uid://8km1xfraijd" path="res://scenes/main/main.gd" id="1_k2fmo"]
+[ext_resource type="PackedScene" uid="uid://i6d0q6pc674q" path="res://nodes/schedule_visualizer/schedule_visualizer.tscn" id="2_iuonh"]
+[ext_resource type="Script" uid="uid://b1go3072yq11t" path="res://scenes/main/content.gd" id="2_k2fmo"]
+[ext_resource type="PackedScene" uid="uid://bisxd6nkxssjk" path="res://nodes/scheduler_form/teacher_info_list_box.tscn" id="4_l3cfh"]
+[ext_resource type="Script" uid="uid://hx4wcyppihis" path="res://scenes/main/algorithm_tester.gd" id="6_hujxm"]
+[ext_resource type="Script" uid="uid://cy528q0a8r54i" path="res://scenes/main/algorithm/Algorithm.cs" id="6_ow5a4"]
+
+[node name="Main" type="Control" unique_id=2108225405]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+script = ExtResource("1_k2fmo")
+
+[node name="Content" type="VBoxContainer" parent="." unique_id=1012123205]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Header" type="HBoxContainer" parent="Content" unique_id=1576965738]
+layout_mode = 2
+
+[node name="RunScheduler" type="Button" parent="Content/Header" unique_id=1117052445]
+layout_mode = 2
+size_flags_horizontal = 10
+text = "Run Scheduler"
+
+[node name="Body" type="Control" parent="Content" unique_id=1071672141]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Algorithm" type="Node" parent="Content/Body" unique_id=398843529]
+script = ExtResource("6_ow5a4")
+
+[node name="Result" type="HSplitContainer" parent="Content/Body" unique_id=164222156]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+script = ExtResource("2_k2fmo")
+
+[node name="ScheduleVisualizerContainer" type="Panel" parent="Content/Body/Result" unique_id=128743480]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ScheduleVisualizer" parent="Content/Body/Result/ScheduleVisualizerContainer" unique_id=759182834 instance=ExtResource("2_iuonh")]
+layout_mode = 1
+
+[node name="TeacherInfo" type="Panel" parent="Content/Body/Result" unique_id=552585627]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SchedulerForm" type="Panel" parent="Content/Body" unique_id=1995386864]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Splitter" type="HSplitContainer" parent="Content/Body/SchedulerForm" unique_id=237221613]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Form" type="Panel" parent="Content/Body/SchedulerForm/Splitter" unique_id=1602170877]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TeacherList" type="Panel" parent="Content/Body/SchedulerForm/Splitter" unique_id=53484291]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Content/Body/SchedulerForm/Splitter/TeacherList" unique_id=1081882832]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="List" type="VBoxContainer" parent="Content/Body/SchedulerForm/Splitter/TeacherList/ScrollContainer" unique_id=1442229379]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 20
+
+[node name="TeacherInfoListBox" parent="Content/Body/SchedulerForm/Splitter/TeacherList/ScrollContainer/List" unique_id=262254927 instance=ExtResource("4_l3cfh")]
+layout_mode = 2
+
+[node name="TeacherInfoListBox2" parent="Content/Body/SchedulerForm/Splitter/TeacherList/ScrollContainer/List" unique_id=1038920534 instance=ExtResource("4_l3cfh")]
+layout_mode = 2
+
+[node name="TeacherInfoListBox3" parent="Content/Body/SchedulerForm/Splitter/TeacherList/ScrollContainer/List" unique_id=1985808359 instance=ExtResource("4_l3cfh")]
+layout_mode = 2
+
+[node name="TeacherInfoListBox4" parent="Content/Body/SchedulerForm/Splitter/TeacherList/ScrollContainer/List" unique_id=911626946 instance=ExtResource("4_l3cfh")]
+layout_mode = 2
+
+[node name="TeacherInfoListBox5" parent="Content/Body/SchedulerForm/Splitter/TeacherList/ScrollContainer/List" unique_id=850552975 instance=ExtResource("4_l3cfh")]
+layout_mode = 2
+
+[node name="TeacherInfoListBox6" parent="Content/Body/SchedulerForm/Splitter/TeacherList/ScrollContainer/List" unique_id=1827197932 instance=ExtResource("4_l3cfh")]
+layout_mode = 2
+
+[node name="AlgorithmTester" type="Node" parent="Content/Body" unique_id=381905926]
+script = ExtResource("6_hujxm")
+active = true
+
+[connection signal="pressed" from="Content/Header/RunScheduler" to="." method="_on_run_scheduler_pressed"]
+[connection signal="AlgorithmFinished" from="Content/Body/Algorithm" to="Content/Body/Result" method="_on_algorithm_algorithm_finished"]
+[connection signal="AlgorithmFinished" from="Content/Body/Algorithm" to="Content/Body/AlgorithmTester" method="_on_algorithm_algorithm_finished"]

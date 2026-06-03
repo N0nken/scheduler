@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://i6d0q6pc674q"]
+
+[ext_resource type="Script" uid="uid://b8wnuun6eb7ha" path="res://nodes/schedule_visualizer/schedule_visualizer.gd" id="1_olohb"]
+[ext_resource type="PackedScene" uid="uid://4dpnbceh1ana" path="res://nodes/schedule_visualizer/schedule_row.tscn" id="2_juhok"]
+
+[node name="ScheduleVisualizer" type="Control" unique_id=759182834]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+script = ExtResource("1_olohb")
+schedule_row = ExtResource("2_juhok")
+
+[node name="Panel" type="Panel" parent="." unique_id=681275342]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Body" type="VBoxContainer" parent="Panel" unique_id=688983947]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Headers" type="HBoxContainer" parent="Panel/Body" unique_id=1911734862]
+layout_mode = 2
+
+[node name="Teachers" type="Label" parent="Panel/Body/Headers" unique_id=405071643]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Teacher"
+horizontal_alignment = 1
+
+[node name="Monday" type="Label" parent="Panel/Body/Headers" unique_id=1723641624]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Monday"
+horizontal_alignment = 1
+
+[node name="Tuesday" type="Label" parent="Panel/Body/Headers" unique_id=863797541]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Tuesday"
+horizontal_alignment = 1
+
+[node name="Wednesday" type="Label" parent="Panel/Body/Headers" unique_id=2125964056]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Wednesday"
+horizontal_alignment = 1
+
+[node name="Thursday" type="Label" parent="Panel/Body/Headers" unique_id=341064334]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Thursday"
+horizontal_alignment = 1
+
+[node name="Friday" type="Label" parent="Panel/Body/Headers" unique_id=510127807]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Friday"
+horizontal_alignment = 1
+
+[node name="Content" type="ScrollContainer" parent="Panel/Body" unique_id=1021701566]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Schedule" type="VBoxContainer" parent="Panel/Body/Content" unique_id=892125700]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 0
